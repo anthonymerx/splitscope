@@ -43,22 +43,25 @@ test.afterEach(async ({ page }) => {
   ).toEqual({ errors: [], csp: [] });
 });
 
-test("intake and both sample workspaces are accessible in both themes and widths", async ({
-  page,
-}) => {
-  // Nine axe scans and two sample loads: about 34 s alone in Firefox, which two parallel
-  // workers on a busy machine push past the 45 s default.
-  test.slow();
+test("the file intake is accessible", async ({ page }) => {
   await scan(page);
-  for (const label of ["Load sample (450 attempts)", "Load sample (fresh splits, 10 attempts)"]) {
+});
+
+for (const label of ["Load sample (450 attempts)", "Load sample (fresh splits, 10 attempts)"]) {
+  test(`${label} is accessible in both themes at desktop and phone widths`, async ({ page }) => {
+    // Each sample is audited at four viewport/theme combinations.
+    test.slow();
     await page.getByRole("button", { name: label, exact: true }).click();
     await expect(page.locator(".sample-badge")).toBeVisible();
     for (const width of [1440, 375]) {
       await page.setViewportSize({ width, height: 900 });
       for (const theme of ["dark", "light"]) {
-        await page.evaluate((value) => {
-          document.documentElement.dataset.theme = value;
-        }, theme);
+        const root = page.locator("html");
+        if ((await root.getAttribute("data-theme")) !== theme) {
+          const label = theme === "light" ? "Light" : "Dark";
+          await page.getByRole("button", { name: label, exact: true }).press("Enter");
+        }
+        await expect(root).toHaveAttribute("data-theme", theme);
         await scan(page);
         expect(
           await page.locator(".hero-stat-value").evaluateAll((nodes) =>
@@ -75,8 +78,9 @@ test("intake and both sample workspaces are accessible in both themes and widths
       }
     }
     await page.getByRole("button", { name: "New file", exact: true }).click();
-  }
-});
+    await expect(page.getByRole("button", { name: label, exact: true })).toBeVisible();
+  });
+}
 
 test("bad first input retains controls and the same file can be loaded again", async ({ page }) => {
   const invalid = { name: "bad.lss", mimeType: "application/xml", buffer: Buffer.from("not xml") };
