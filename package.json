@@ -9,13 +9,13 @@
   "engines": {
     "node": ">=20"
   },
-  "homepage": "https://antonsoo.github.io/splitscope/",
+  "homepage": "https://anthonymerx.github.io/splitscope/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/antonsoo/splitscope.git"
+    "url": "git+https://github.com/anthonymerx/splitscope.git"
   },
   "bugs": {
-    "url": "https://github.com/antonsoo/splitscope/issues"
+    "url": "https://github.com/anthonymerx/splitscope/issues"
   },
   "keywords": [
     "speedrunning",

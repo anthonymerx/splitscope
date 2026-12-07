@@ -822,7 +822,7 @@ export function mountApp(root: HTMLElement): void {
           el("div", { class: "footer-inner" }, [
             el("span", {}, [
               "splitscope · ",
-              el("a", { href: "https://github.com/antonsoo/splitscope" }, ["source"]),
+              el("a", { href: "https://github.com/anthonymerx/splitscope" }, ["source"]),
               " · MIT licensed",
             ]),
             el("span", {}, [

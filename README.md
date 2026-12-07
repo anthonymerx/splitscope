@@ -3,7 +3,7 @@
 **Inspect the attempts behind your reset counts and recorded time.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/live%20demo-antonsoo.github.io%2Fsplitscope-6fb7ff)](https://antonsoo.github.io/splitscope/)
+[![Live demo](https://img.shields.io/badge/live%20demo-anthonymerx.github.io%2Fsplitscope-6fb7ff)](https://anthonymerx.github.io/splitscope/)
 
 LiveSplit's `.lss` file can retain thousands of attempts and their segment
 times. splitscope opens that history locally: compare recent practice, find
@@ -17,7 +17,7 @@ time-budget example (Re-Loaded)**, then **Elapsed on resets** and **Most elapsed
 recent group**. Every duration opens its attempts and saved timestamps. It measures
 the whole attempt before the inferred reset, including pauses and earlier
 segments. [Walkthrough and limits](docs/time-budget.md).
-This addition is in the source checkout and [live demo](https://antonsoo.github.io/splitscope/);
+This addition is in the source checkout and [live demo](https://anthonymerx.github.io/splitscope/);
 it remains outside the tagged 0.2.4 release.
 
 ![Recorded Re-Loaded attempts: elapsed time by outcome, with reset durations linked to their exact attempts](docs/assets/time-budget/recorded-desktop.png)
@@ -41,13 +41,13 @@ simulation does not establish an achievable pace.
 ## Quickstart
 
 The fastest way to use splitscope is the hosted build — nothing to install:
-**<https://antonsoo.github.io/splitscope/>**. Drop in your `.lss` file, or
+**<https://anthonymerx.github.io/splitscope/>**. Drop in your `.lss` file, or
 click "Load sample" to try it with synthetic data first.
 
 To run it from source:
 
 ```sh
-git clone https://github.com/antonsoo/splitscope.git && cd splitscope
+git clone https://github.com/anthonymerx/splitscope.git && cd splitscope
 npm ci
 npm run dev
 ```
@@ -110,7 +110,7 @@ Open the URL Vite prints (`http://localhost:5173/splitscope/` by default).
 
 ## Usage
 
-1. Open the [live demo](https://antonsoo.github.io/splitscope/) (or run
+1. Open the [live demo](https://anthonymerx.github.io/splitscope/) (or run
    locally).
 2. Drop in your `splits.lss` (it lives in your LiveSplit install folder,
    usually wherever you pointed "Edit Splits → Save As"), or click
@@ -364,4 +364,4 @@ CSP violations and unexpected external requests.
 
 ---
 
-<sub>Part of [Officina](https://antonsoo.github.io/officina/), a set of small open-source tools by [Anthony Mercer](https://github.com/antonsoo).</sub>
+<sub>Part of [Officina](https://anthonymerx.github.io/officina/), a set of small open-source tools by [Anthony Mercer](https://github.com/anthonymerx).</sub>
