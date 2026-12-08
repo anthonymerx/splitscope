@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, type Route, test } from "@playwright/test";
 
 const xml = readFileSync(new URL("../fixtures/modern-full.lss", import.meta.url), "utf8");
 const empty = readFileSync(new URL("../fixtures/empty-history.lss", import.meta.url), "utf8");
@@ -134,18 +134,22 @@ test("a slow sample cannot replace a newer file", async ({ page }) => {
 });
 
 test("cancel and reset prevent a pending load from reopening private data", async ({ page }) => {
-  await page.route("**/crystal-caverns-any.lss", async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 400));
+  for (const action of ["Cancel loading", "New file"]) {
+    let hold!: (route: Route) => void;
+    const pending = new Promise<Route>((resolve) => {
+      hold = resolve;
+    });
+    await page.route("**/crystal-caverns-any.lss", hold, { times: 1 });
+    await page.getByRole("button", { name: "Load sample (450 attempts)", exact: true }).click();
+    const route = await pending;
+    const aborted = page.waitForEvent("requestfailed", (request) => request === route.request());
+    await page.getByRole("button", { name: action, exact: true }).click();
     await route.fulfill({ body: xml });
-  });
-  await page.getByRole("button", { name: "Load sample (450 attempts)", exact: true }).click();
-  await page.getByRole("button", { name: "Cancel loading" }).click();
-  await expect(page.locator(".empty")).toBeVisible();
-  await page.getByRole("button", { name: "Load sample (450 attempts)", exact: true }).click();
-  await page.getByRole("button", { name: "New file", exact: true }).click();
+    await aborted;
+    await expect(page.locator(".empty")).toBeVisible();
+    await expect(page.locator(".hero")).toHaveCount(0);
+  }
   await expect(page.getByRole("button", { name: "Choose a .lss file" })).toBeFocused();
-  await page.waitForTimeout(500);
-  await expect(page.locator(".hero")).toHaveCount(0);
   await load(page, xml.replace("Crystal Caverns", "private-marker"));
   await page.getByRole("button", { name: "New file", exact: true }).click();
   expect(await page.locator("body").innerText()).not.toContain("private-marker");
