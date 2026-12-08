@@ -9,7 +9,7 @@ import { longHistory } from "../../tests/fixtures/long-history.ts";
 
 const { values } = parseArgs({
   options: {
-    url: { type: "string", default: "https://antonsoo.github.io/splitscope/" },
+    url: { type: "string", default: "https://anthonymerx.github.io/splitscope/" },
     out: { type: "string" },
     screenshots: { type: "string" },
   },
